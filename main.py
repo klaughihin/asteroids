@@ -3,6 +3,8 @@ import os
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 import pygame
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import *
 
 
@@ -15,8 +17,12 @@ def main():
     tick_clock = pygame.time.Clock()
     dt = 0
     updatable = pygame.sprite.Group()
-    drawable = pygame.sprite.Group()
-    Player.containers = (updatable, drawable)
+    drawables = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
+    Player.containers = (updatable, drawables)
+    Asteroid.containers = (updatable, drawables, asteroids)
+    AsteroidField.containers = updatable
+    asteroid_field = AsteroidField()
     main_player = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
 
     while True:
@@ -26,8 +32,8 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
-        for drwbl in drawable:
-            drwbl.draw(screen)
+        for drawable in drawables:
+            drawable.draw(screen)
         pygame.display.flip()
         dt = tick_clock.tick(60) / 1000
 
